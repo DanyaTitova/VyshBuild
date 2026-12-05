@@ -1,0 +1,50 @@
+services:
+  store-service:
+    build: ./Store.Service
+    container_name: vyshbuild-store
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__Db=Data Source=/app/data/store.db
+      - StoragePath=/app/storage
+    volumes:
+      - store_data:/app/data
+      - store_files:/app/storage
+    networks:
+      - vyshbuild-net
+
+  analysis-service:
+    build: ./Analysis.Service
+    container_name: vyshbuild-analysis
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__Db=Data Source=/app/data/analysis.db
+      - StoreUrl=http://store-service:8080
+    volumes:
+      - analysis_data:/app/data
+    depends_on:
+      - store-service
+    networks:
+      - vyshbuild-net
+
+  gateway-api:
+    build: ./Gateway.Api
+    container_name: vyshbuild-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - StoreUrl=http://store-service:8080
+      - AnalysisUrl=http://analysis-service:8080
+    depends_on:
+      - store-service
+      - analysis-service
+    networks:
+      - vyshbuild-net
+
+volumes:
+  store_data:
+  store_files:
+  analysis_data:
+
+networks:
+  vyshbuild-net:
