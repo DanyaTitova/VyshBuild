@@ -20,7 +20,7 @@ Swagger UI для тестирования всех методов: http://local
 - **Store.Service** — сохраняет загруженные файлы на диск (/app/storage) и их метаданные в store.db (POST /api/files, GET /api/files/{id}).
 - **Analysis.Service** — учитывает сдачи и хранит отчёты в analysis.db, проверяет проект на собираемость, отдаёт сводку по заданию и текстовую карточку билда.
 
-## Сценарий сдачи (end-to-end)
+## Сценарий сдачи
 1. Клиент отправляет POST /api/submissions (studentName, assignmentId, file) в Gateway.Api.
 
 2. Gateway.Api синхронно передаёт файл в Store.Service (POST /api/files), тот сохраняет его и возвращает artifactId.
